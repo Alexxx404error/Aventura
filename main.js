@@ -176,8 +176,7 @@ function mostrarPagina(id) {
     throw new Error(`No existe la regla "${pagina.regla}" para la página "${id}".`);
   }
 
-  const textoYaCargado = Object.prototype.hasOwnProperty.call(textosGuardados, id);
-  if (!textoYaCargado) {
+  if (!Object.prototype.hasOwnProperty.call(textosGuardados, id)) {
     textosGuardados[id] = aventura.expandGrammar(pagina.regla, contextoHistoria);
   }
 
@@ -187,11 +186,7 @@ function mostrarPagina(id) {
     .filter(texto => texto.trim())
     .map(texto => {
       const parrafo = document.createElement("p");
-      if (textoYaCargado) {
-        parrafo.textContent = texto.trim();
-      } else {
-        retraso = animarTexto(parrafo, texto.trim(), retraso);
-      }
+      retraso = animarTexto(parrafo, texto.trim(), retraso);
       return parrafo;
     });
 
@@ -327,11 +322,10 @@ function mostrarOpciones(id) {
     const opcion = elegida || pagina.opciones[posicion < 0 ? 0 : 1];
     if (!opcion) return;
 
-    const indice = pagina.opciones.indexOf(opcion);
-    const sentido = indice === 0 ? "izquierda" : "derecha";
+    const sentido = pagina.opciones.indexOf(opcion) === 0 ? "izquierda" : "derecha";
     entrada.disabled = true;
     if (typeof anime === "undefined") {
-      elegirOpcion(id, opcion, sentido);
+      elegirOpcion(id, opcion);
       return;
     }
 
@@ -341,7 +335,7 @@ function mostrarOpciones(id) {
       duration: 180,
       easing: "easeOutQuad",
       complete() {
-        elegirOpcion(id, opcion, sentido);
+        elegirOpcion(id, opcion);
       }
     });
   });
@@ -351,8 +345,8 @@ function mostrarOpciones(id) {
   listaOpciones.replaceChildren(selector);
 }
 
-// Gira la página con valores relativos de Anime.js y cambia su contenido.
-function cambiarPagina(id, sentido = "derecha") {
+// Desvanece el texto actual y empieza a escribir el texto de la nueva página.
+function cambiarPagina(id) {
   if (cambiandoPagina) return;
   if (typeof anime === "undefined") {
     mostrarPagina(id);
@@ -361,38 +355,24 @@ function cambiarPagina(id, sentido = "derecha") {
 
   cambiandoPagina = true;
   const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duracion = reducirMovimiento ? 120 : 500;
-  const rotacion = sentido === "derecha" ? "+=85deg" : "-=85deg";
-  const anguloEntrada = sentido === "derecha" ? -85 : 85;
+  const duracion = reducirMovimiento ? 120 : 650;
 
+  anime.remove(historia.querySelectorAll(".historia-letra"));
   anime({
     targets: historia,
-    rotateY: rotacion,
     opacity: 0,
     duration: duracion,
-    easing: "easeInQuad",
+    easing: "easeInOutSine",
     complete() {
+      historia.style.opacity = "";
       mostrarPagina(id);
-      historia.style.opacity = "0";
-      historia.style.transform = `perspective(1200px) rotateY(${anguloEntrada}deg)`;
-
-      anime({
-        targets: historia,
-        rotateY: rotacion,
-        opacity: 1,
-        duration: duracion,
-        easing: "easeOutQuad",
-        complete() {
-          historia.style.transform = "";
-          cambiandoPagina = false;
-        }
-      });
+      cambiandoPagina = false;
     }
   });
 }
 
 // Cada página solo permite elegir un camino; la elección queda guardada.
-function elegirOpcion(idActual, opcion, sentido) {
+function elegirOpcion(idActual, opcion) {
   if (cambiandoPagina || (opcionesElegidas[idActual] && opcionesElegidas[idActual] !== opcion)) return;
   if (!paginas[opcion.destino]) {
     throw new Error(`No existe la página de destino "${opcion.destino}".`);
@@ -400,19 +380,14 @@ function elegirOpcion(idActual, opcion, sentido) {
 
   opcionesElegidas[idActual] = opcionesElegidas[idActual] || opcion;
   ruta.push(opcion.destino);
-  cambiarPagina(opcion.destino, sentido);
+  cambiarPagina(opcion.destino);
 }
 
 // Retrocede en la ruta guardada, sin permitir cambiar las decisiones tomadas.
 botonVolver.addEventListener("click", () => {
   if (cambiandoPagina || ruta.length === 1) return;
-  const idAnterior = ruta[ruta.length - 2];
-  const opcionAnterior = opcionesElegidas[idAnterior];
-  const indiceOpcion = paginas[idAnterior].opciones.indexOf(opcionAnterior);
-  const sentidoAnterior = indiceOpcion === 0 ? "izquierda" : "derecha";
-  const sentidoRetroceso = sentidoAnterior === "izquierda" ? "derecha" : "izquierda";
   ruta.pop();
-  cambiarPagina(ruta[ruta.length - 1], sentidoRetroceso);
+  cambiarPagina(ruta[ruta.length - 1]);
 });
 
 mostrarPagina(ruta[0]);
