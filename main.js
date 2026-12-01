@@ -200,7 +200,7 @@ function mostrarPagina(id) {
   botonVolver.hidden = ruta.length === 1;
 }
 
-// Desciende cada letra hasta su posición, con un breve desfase entre letras.
+// Revela las letras una por una, como en un cuadro de diálogo de Undertale.
 function animarTexto(parrafo, texto, retraso = 0) {
   if (typeof anime === "undefined") {
     parrafo.textContent = texto;
@@ -230,15 +230,14 @@ function animarTexto(parrafo, texto, retraso = 0) {
   });
   parrafo.append(fragmento);
 
-  const duracion = 700;
+  const duracion = 1;
   const intervalo = 35;
   anime({
     targets: parrafo.querySelectorAll(".historia-letra"),
-    translateY: ["-1em", "0em"],
     opacity: [0, 1],
     duration: duracion,
     delay: anime.stagger(intervalo, { start: retraso }),
-    easing: "easeOutCubic"
+    easing: "linear"
   });
   return retraso + intervalo * Math.max(cantidadLetras - 1, 0) + duracion + 120;
 }
