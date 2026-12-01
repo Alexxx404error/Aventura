@@ -21,6 +21,7 @@
       body {
         position: relative;
         min-height: 100vh;
+        margin: 0;
         overflow-x: hidden;
         color: var(--texto);
         background:
@@ -51,11 +52,389 @@
         }
       }
 
+      #menu-inicio,
+      #aventura-app {
+        position: relative;
+        z-index: 1;
+      }
+
+      #menu-inicio[hidden],
+      #aventura-app[hidden] {
+        display: none;
+      }
+
+      .menu-inicio {
+        box-sizing: border-box;
+        max-width: 1440px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 1rem clamp(1.25rem, 5vw, 4.5rem) 0.75rem;
+        background:
+          radial-gradient(ellipse at 8% 42%, rgb(66 25 43 / 52%), transparent 58%),
+          linear-gradient(110deg, #1a0e15, #110b10 56%, #0c0a0c);
+      }
+
+      .menu-superior {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 2rem;
+        padding: 0.75rem 0 1.5rem;
+        border-bottom: 1px solid rgb(200 169 102 / 36%);
+      }
+
+      .menu-marca,
+      .menu-etiqueta,
+      .menu-seccion-titulo,
+      .preview-etiqueta {
+        margin: 0;
+        color: var(--dorado-claro);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .menu-categoria {
+        grid-column: 2;
+        margin: 0;
+        color: var(--texto);
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+        text-align: center;
+      }
+
+      .menu-acerca {
+        grid-column: 3;
+        justify-self: end;
+        color: var(--texto-suave);
+        font-size: 0.65rem;
+        text-decoration: none;
+      }
+
+      .menu-acerca:hover {
+        color: var(--dorado-claro);
+      }
+
+      .menu-intro {
+        margin: 2.2rem auto 0.6rem;
+        text-align: center;
+      }
+
+      .menu-etiqueta {
+        color: var(--dorado);
+      }
+
+      .menu-titulo {
+        justify-self: auto;
+        margin: 1.3rem 0 0.45rem;
+        color: var(--texto);
+        font-size: clamp(2.25rem, 4vw, 2.75rem);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.05;
+        text-align: center;
+        text-shadow: none;
+      }
+
+      .menu-titulo::before,
+      .menu-titulo::after {
+        display: none;
+      }
+
+      .menu-subtitulo {
+        margin: 0;
+        color: var(--texto-suave);
+        font-size: 0.85rem;
+      }
+
+      .aviso-menu {
+        box-sizing: border-box;
+        max-width: 866px;
+        margin: 0 auto 0.6rem;
+        padding: 0.35rem 0.75rem;
+        border: 1px solid rgb(200 169 102 / 24%);
+        color: var(--dorado-claro);
+        background: rgb(83 27 43 / 18%);
+        font-size: 0.72rem;
+        text-align: center;
+      }
+
+      .aviso-relato {
+        max-width: 820px;
+        margin: 1rem auto -1.5rem;
+      }
+
+      .selector-planeta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .escena-planeta {
+        position: sticky;
+        top: 15vh;
+        display: grid;
+        height: 70vh;
+        min-height: 360px;
+        max-height: 680px;
+        align-self: start;
+        place-items: center;
+      }
+
+      .planeta-marco {
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 520px);
+        aspect-ratio: 1;
+      }
+
+      .planeta-marco::before,
+      .planeta-marco::after {
+        position: absolute;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .planeta-marco::before {
+        z-index: 2;
+        inset: 5%;
+        border: 1px solid rgb(200 169 102 / 38%);
+        transform: perspective(700px) rotateX(68deg) rotateZ(-14deg);
+        box-shadow: 0 0 18px rgb(200 169 102 / 12%);
+      }
+
+      .planeta-marco::after {
+        z-index: -1;
+        inset: 13%;
+        background: radial-gradient(circle, rgb(43 90 130 / 25%), transparent 68%);
+        filter: blur(18px);
+      }
+
+      #planeta-canvas {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: pan-y;
+      }
+
+      .planeta-indicador {
+        position: absolute;
+        z-index: 3;
+        bottom: 4%;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--dorado-claro);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transform: translateX(-50%);
+      }
+
+      .planeta-indicador::before,
+      .planeta-indicador::after {
+        width: 1.4rem;
+        height: 1px;
+        background: rgb(200 169 102 / 60%);
+        content: "";
+      }
+
+      .estado-planeta {
+        position: absolute;
+        right: 0;
+        bottom: -1.5rem;
+        left: 0;
+        margin: 0;
+        color: var(--texto-suave);
+        font-size: 0.68rem;
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: none;
+      }
+
+      .estado-planeta[hidden] {
+        display: none;
+      }
+
+      .relatos-escroleables {
+        min-width: 0;
+      }
+
+      .relato-parada {
+        box-sizing: border-box;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem clamp(0.5rem, 2vw, 2rem);
+        border-left: 1px solid rgb(200 169 102 / 23%);
+        opacity: 0.42;
+        transition: opacity 0.45s ease;
+      }
+
+      .relato-parada.activo {
+        opacity: 1;
+      }
+
+      .relato-numero {
+        margin: 0;
+        color: var(--dorado);
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .relato-parada h2 {
+        margin: 1rem 0 1.2rem;
+        color: var(--texto);
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        font-weight: 400;
+        line-height: 1.02;
+      }
+
+      .relato-descripcion {
+        max-width: 34rem;
+        margin: 0;
+        color: var(--texto-suave);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .relato-fragmento {
+        max-width: 34rem;
+        margin: 1.5rem 0 0;
+        padding-left: 1rem;
+        border-left: 1px solid var(--dorado);
+        color: var(--dorado-claro);
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        font-size: 1rem;
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      .relato-parada .boton-iniciar {
+        width: auto;
+        min-width: 15rem;
+        align-self: flex-start;
+        margin-top: 2rem;
+      }
+
+      .relato-parada .boton-iniciar:disabled {
+        border: 1px solid rgb(200 169 102 / 35%);
+        color: var(--texto-suave);
+        background: #211a1d;
+        cursor: not-allowed;
+      }
+
+      .relato-instruccion {
+        margin: 1rem 0 0;
+        color: var(--texto-suave);
+        font-size: 0.7rem;
+      }
+
+      .boton-iniciar {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        margin-top: auto;
+        padding: 0.85rem 1rem;
+        border: 0;
+        border-radius: 2px;
+        color: #201711;
+        background: #c9aa63;
+        box-shadow: none;
+      }
+
+      .boton-iniciar:hover:not(:disabled) {
+        background: #d1b56f;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .preview-nota {
+        margin: 0.65rem 0 0;
+        color: var(--texto-suave);
+        font-size: 0.62rem;
+        text-align: center;
+      }
+
+      .menu-pie {
+        max-width: 1100px;
+        margin: 2rem auto 0;
+        text-align: center;
+      }
+
+      .menu-pie-separador {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        color: var(--dorado);
+        font-size: 0.8rem;
+        transform: translateY(-0.6rem);
+      }
+
+      .menu-pie-separador::before,
+      .menu-pie-separador::after {
+        height: 1px;
+        flex: 1;
+        background: rgb(200 169 102 / 31%);
+        content: "";
+      }
+
+      .menu-pie-frase {
+        margin: 0.7rem 0 0.6rem;
+        color: var(--texto-suave);
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        font-size: 0.8rem;
+      }
+
+      .menu-pie-marca {
+        margin: 0;
+        color: var(--dorado);
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
       .encabezado,
       #historia,
       #decision {
         position: relative;
         z-index: 1;
+      }
+
+      .barra-juego {
+        box-sizing: border-box;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 1rem 0;
+      }
+
+      .boton-volver-menu {
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgb(200 169 102 / 58%);
+        border-radius: 3px;
+        color: var(--texto);
+        background: rgb(24 19 23 / 82%);
+        font-size: 0.82rem;
+        box-shadow: none;
+      }
+
+      .boton-volver-menu:hover:not(:disabled) {
+        color: var(--dorado-claro);
+        background: var(--panel-secundario);
+        box-shadow: 0 0 12px rgb(200 169 102 / 18%);
+        transform: none;
       }
 
       .encabezado {
@@ -364,6 +743,101 @@
       }
 
       @media (max-width: 600px) {
+        .menu-inicio {
+          padding: 1rem 1rem 2rem;
+        }
+
+        .menu-superior {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          align-items: center;
+          gap: 1rem;
+          padding-bottom: 1.2rem;
+        }
+
+        .menu-marca {
+          grid-column: 1;
+          grid-row: 2;
+          max-width: 8rem;
+          font-size: 0.58rem;
+          line-height: 1.5;
+        }
+
+        .menu-categoria {
+          grid-column: 1 / -1;
+          grid-row: 1;
+          justify-self: center;
+          font-size: 1.35rem;
+        }
+
+        .menu-acerca {
+          grid-column: 2;
+          grid-row: 2;
+          font-size: 0.58rem;
+          text-align: right;
+        }
+
+        .menu-intro {
+          margin: 1.7rem auto 1rem;
+          text-align: center;
+        }
+
+        .menu-titulo {
+          font-size: clamp(2.4rem, 10vw, 3rem);
+        }
+
+        .aviso-menu {
+          margin-bottom: 0.8rem;
+        }
+
+        .selector-planeta {
+          display: flex;
+          max-width: 520px;
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .escena-planeta {
+          z-index: 4;
+          top: 0;
+          width: 100%;
+          height: 38vh;
+          min-height: 250px;
+          max-height: 360px;
+          background: linear-gradient(180deg, #0d0a0e 72%, rgb(13 10 14 / 90%) 88%, transparent);
+        }
+
+        .planeta-marco {
+          width: min(72vw, 330px);
+        }
+
+        .relatos-escroleables {
+          position: relative;
+          z-index: 1;
+          margin-top: -1.5rem;
+        }
+
+        .relato-parada {
+          min-height: 72vh;
+          padding: 2.5rem 1rem;
+          border-top: 1px solid rgb(200 169 102 / 23%);
+          border-left: 0;
+          opacity: 1;
+        }
+
+        .relato-parada h2 {
+          font-size: clamp(2.4rem, 10vw, 3.8rem);
+        }
+
+        .relato-parada .boton-iniciar {
+          width: 100%;
+          max-width: 320px;
+          align-self: center;
+        }
+
+        .menu-pie {
+          margin-top: 2rem;
+        }
+
         .encabezado {
           padding-bottom: 0.75rem;
         }
@@ -420,25 +894,88 @@
     </style>
   </head>
   <body>
-    <!-- El título queda centrado y el GIF a su derecha. -->
-    <header class="encabezado">
-      <h1>La Gran Torre</h1>
-      <img src="uri_ifs___V_i2kzak_VvXfF63j9M-t50JFk_w-IcCDH7FKYoYEOzbg.gif" alt="GIF decorativo">
-    </header>
+    <main id="menu-inicio" class="menu-inicio">
+      <header class="menu-superior">
+        <p class="menu-marca">Relatos interactivos</p>
+        <p class="menu-categoria">Historias históricas</p>
+        <a class="menu-acerca" href="#acerca-del-proyecto">Acerca del proyecto</a>
+      </header>
 
-    <!-- main.js inserta aquí los párrafos de cada página. -->
-    <main id="historia"></main>
+      <section class="menu-intro" aria-labelledby="titulo-menu">
+        <p class="menu-etiqueta">Cada decisión abre un nuevo camino</p>
+        <h1 id="titulo-menu" class="menu-titulo">Elige tu historia</h1>
+        <p class="menu-subtitulo">Desplázate para girar el planeta y descubrir historias.</p>
+      </section>
 
-    <!-- main.js crea aquí el interruptor de opciones de la página actual. -->
-    <section id="decision">
-      <h2>Elige tu camino</h2>
-      <div id="opciones"></div>
-      <button id="volver" type="button" hidden>Volver a la página anterior</button>
-    </section>
+      <p class="aviso-menu" role="note"><strong>Cuidado:</strong> las historias no se guardan al salir y sus textos pueden cambiar.</p>
+
+      <section id="selector-planeta" class="selector-planeta" aria-label="Historias del planeta">
+        <div class="escena-planeta">
+          <div class="planeta-marco">
+            <canvas id="planeta-canvas" role="img" aria-label="Globo terráqueo 3D; desplázate para girarlo entre historias."></canvas>
+            <div class="planeta-indicador" aria-live="polite">
+              <span id="planeta-contador">01 / 02</span>
+              <p id="estado-planeta" class="estado-planeta" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relatos-escroleables">
+          <article class="relato-parada activo" data-relato-index="0" aria-current="step">
+            <p class="relato-numero">01 / Relato disponible</p>
+            <h2>La Gran Torre</h2>
+            <p class="relato-descripcion">Explora el relato, sigue las pistas y elige qué camino tomar.</p>
+            <p class="relato-fragmento">Bajo una capa de papel mojado encuentras una insignia metálica con el símbolo de La Gran torre.</p>
+            <button id="iniciar-aventura" class="boton-iniciar" type="button">Comenzar historia</button>
+            <p class="relato-instruccion">Sigue desplazándote para cruzar al otro lado del planeta.</p>
+          </article>
+          <article class="relato-parada" data-relato-index="1">
+            <p class="relato-numero">02 / Próximamente</p>
+            <h2>Relato 2</h2>
+            <p class="relato-descripcion">Al otro lado del planeta comienza una nueva historia.</p>
+            <p class="relato-fragmento">Este relato todavía no está disponible.</p>
+            <button class="boton-iniciar" type="button" disabled>Próximamente</button>
+            <p class="relato-instruccion">Desplázate hacia arriba para volver a La Gran Torre.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer id="acerca-del-proyecto" class="menu-pie">
+        <div class="menu-pie-separador" aria-hidden="true">✦</div>
+        <p class="menu-pie-frase">Tú eliges el camino. La historia guarda las consecuencias.</p>
+        <p class="menu-pie-marca">Historias que se viven</p>
+      </footer>
+    </main>
+
+    <div id="aventura-app" hidden>
+      <div class="barra-juego">
+        <button id="volver-menu" class="boton-volver-menu" type="button">← Volver al menú</button>
+      </div>
+
+      <!-- El título queda centrado y el GIF a su derecha. -->
+      <header class="encabezado">
+        <h1>La Gran Torre</h1>
+        <img src="uri_ifs___V_i2kzak_VvXfF63j9M-t50JFk_w-IcCDH7FKYoYEOzbg.gif" alt="GIF decorativo">
+      </header>
+
+      <p class="aviso-menu aviso-relato" role="note"><strong>Cuidado:</strong> las historias no se guardan al salir y sus textos pueden cambiar.</p>
+
+      <!-- main.js inserta aquí los párrafos de cada página. -->
+      <main id="historia"></main>
+
+      <!-- main.js crea aquí el interruptor de opciones de la página actual. -->
+      <section id="decision">
+        <h2>Elige tu camino</h2>
+        <div id="opciones"></div>
+        <button id="volver" type="button" hidden>Volver a la página anterior</button>
+      </section>
+    </div>
 
     <!-- El motor debe cargarse antes del código de la página. -->
     <script src="aventura.js"></script>
     <script src="anime.min.js"></script>
+    <script src="assets/earth/earth-meshes.js"></script>
+    <script src="planeta.js"></script>
     <script src="main.js"></script>
   </body>
 </html>

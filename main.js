@@ -49,7 +49,7 @@ const gramatica = {
     "$cos$[cosas:cosas]Se hallaban <cos.cosas> <adjetivo> por todas partes, y un olor nauseabundo impregnaba el aire."
   ],
   cosas: ["gatos callejeros", "vagabundos", "carteles y graffitis en las paredes"],
-  adjetivo: ["viejos", "asquerosos", "desgastados", "sucios", "descompuestos"],
+  adjetivo: ["viejos", "asquerosos", "sucios", "descompuestos"],
   revelacion: [
     "$yo$[sobrevivientes:sobrevivientes] $event$[evento:evento]Eres uno de los <yo.sobrevivientes> de la <event.evento> y tienes un objetivo que no eres capaz de recordar."
   ],
@@ -162,6 +162,10 @@ const aventura = new Aventura("es").setGrammar(gramatica);
 const historia = document.getElementById("historia");
 const listaOpciones = document.getElementById("opciones");
 const botonVolver = document.getElementById("volver");
+const botonVolverMenu = document.getElementById("volver-menu");
+const menuInicio = document.getElementById("menu-inicio");
+const aventuraApp = document.getElementById("aventura-app");
+const botonIniciar = document.getElementById("iniciar-aventura");
 const textosGuardados = Object.create(null);
 const opcionesElegidas = Object.create(null);
 const contextoHistoria = Object.create(null);
@@ -390,4 +394,14 @@ botonVolver.addEventListener("click", () => {
   cambiarPagina(ruta[ruta.length - 1]);
 });
 
-mostrarPagina(ruta[0]);
+botonVolverMenu.addEventListener("click", () => {
+  menuInicio.hidden = false;
+  aventuraApp.hidden = true;
+  botonIniciar.textContent = ruta.length > 1 ? "Continuar historia" : "Comenzar historia";
+});
+
+botonIniciar.addEventListener("click", () => {
+  menuInicio.hidden = true;
+  aventuraApp.hidden = false;
+  mostrarPagina(ruta[ruta.length - 1]);
+});
